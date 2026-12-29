@@ -436,6 +436,11 @@ function ChatAreaContent({
     return null
   }, [taskState?.messages])
   const taskVideoModelId = messageVideoModelId ?? selectedTaskDetail?.model_id ?? null
+  // The recorded override type belongs to the task detail record; a model name
+  // restored from an older message must not be paired with that newer type.
+  const taskVideoModelType = messageVideoModelId
+    ? null
+    : (selectedTaskDetail?.force_override_bot_model_type ?? null)
 
   // A Chat Team with video mode selects the Bot's video model while the
   // backend runs planning on the Bot's secondary LLM.
@@ -444,7 +449,7 @@ function ChatAreaContent({
     teamId: chatState.selectedTeam?.id ?? null,
     taskId: effectiveTaskId ?? null,
     taskModelId: taskVideoModelId,
-    taskModelType: selectedTaskDetail?.force_override_bot_model_type ?? null,
+    taskModelType: taskVideoModelType,
     selectedTeam: chatState.selectedTeam,
     disabled: !usesVideoModel,
     enabled: usesVideoModel,
